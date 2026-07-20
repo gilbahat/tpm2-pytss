@@ -70,6 +70,27 @@ ffibuilder.cdef(open("libesys.h").read())
 
 source = """
     /* the C header of the library */
+    #define CLANG_USE_TYPES 1
+
+    typedef unsigned char         uint8_t;
+    typedef unsigned short        uint16_t;
+    typedef unsigned int          uint32_t;
+    typedef unsigned long long    uint64_t;
+    typedef signed char           int8_t;
+    typedef short                 int16_t;
+    typedef int                   int32_t;
+    typedef long long             int64_t;
+ 
+    /* Memory sizing types expected by stdlib.h / stddef.h */
+    typedef unsigned long         size_t;
+    typedef long                  intptr_t;
+    typedef unsigned long         uintptr_t;
+
+    /* Basic boolean map */
+    typedef _Bool                 bool;
+    #define true 1
+    #define false 0
+
     #include <tss2/tss2_esys.h>
     #include <tss2/tss2_tcti.h>
     #include <tss2/tss2_tctildr.h>
